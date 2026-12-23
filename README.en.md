@@ -8,7 +8,19 @@ Folio is a desktop client that runs entirely on your Mac. It browses, searches, 
 
 Folio is not an official Anthropic product. It does not provide a Claude account, model access, or a proxy; Claude Code must be installed and signed in locally.
 
-## 1. Project Introduction
+## Screenshots
+
+![Session workspace](docs/screenshots/workspace.png)
+
+| First-run onboarding | Help center |
+| --- | --- |
+| ![First-run onboarding](docs/screenshots/onboarding.png) | ![Help center](docs/screenshots/help-center.png) |
+
+| Insights | Appearance & themes |
+| --- | --- |
+| ![Insights](docs/screenshots/insights.png) | ![Settings](docs/screenshots/settings.png) |
+
+*Screenshots use demo data generated in mock mode.*
 
 Folio is built for developers who use Claude Code locally every day. Session files remain owned by Claude Code; Folio only indexes, displays, and interacts with them. Folio itself has no cloud service.
 

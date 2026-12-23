@@ -8,6 +8,20 @@ Folio 是一个运行在本机的桌面客户端，用来浏览、检索和管�
 
 Folio 不是 Anthropic 官方产品。它不提供 Claude 账号、模型或网络代理；使用前需要在本机安装并登录 Claude Code CLI。
 
+## 界面预览
+
+![会话工作台](docs/screenshots/workspace.png)
+
+| 首次使用引导 | 帮助中心 |
+| --- | --- |
+| ![首次使用引导](docs/screenshots/onboarding.png) | ![帮助中心](docs/screenshots/help-center.png) |
+
+| 指标 | 外观与主题 |
+| --- | --- |
+| ![指标](docs/screenshots/insights.png) | ![设置](docs/screenshots/settings.png) |
+
+*截图使用 mock 模式的演示数据生成。*
+
 ## 1. 项目介绍
 
 Folio 面向长期在本地使用 Claude Code 的开发者：会话文件继续由 Claude Code 管理，Folio 只负责索引、展示和交互，自身没有云端服务。
