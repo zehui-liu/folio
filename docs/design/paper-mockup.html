@@ -1,0 +1,867 @@
+<!doctype html>
+<!--
+  Copyright 2026 Folio contributors
+  SPDX-License-Identifier: Apache-2.0
+
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+
+      http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+-->
+
+<html lang="zh-CN" data-theme="paper">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Folio — Paper UI</title>
+<style>
+  :root {
+    --canvas: #e9e3d9;
+    --paper: #fcfbf7;
+    --paper-raised: #fffdf9;
+    --ink: #26221d;
+    --ink-2: #5d5549;
+    --ink-3: #8a8174;
+    --rule: rgba(38, 34, 29, .10);
+    --rule-strong: rgba(38, 34, 29, .17);
+    --accent: #bf5f3c;
+    --accent-soft: rgba(191, 95, 60, .075);
+    --inset: #f6f2ea;
+    --green: #4d7d45;
+    --amber: #9a671e;
+    --blue: #4a6f9b;
+    --violet: #6f5fb0;
+    --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    --mono: "SF Mono", "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+    --ease: cubic-bezier(.22, 1, .36, 1);
+    color-scheme: light;
+  }
+
+  [data-theme="graphite"] {
+    --canvas: #0b0b0a;
+    --paper: #151513;
+    --paper-raised: #1a1a17;
+    --ink: #f3f0e9;
+    --ink-2: #b7b2a7;
+    --ink-3: #7d776d;
+    --rule: rgba(255, 255, 255, .09);
+    --rule-strong: rgba(255, 255, 255, .16);
+    --accent: #d97757;
+    --accent-soft: rgba(217, 119, 87, .10);
+    --inset: #1d1c19;
+    --green: #82b07a;
+    --amber: #e2a75a;
+    --blue: #8aa9cc;
+    --violet: #a99ad6;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 13px;
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+  }
+  button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+  svg.ic {
+    width: 15px; height: 15px; flex: none;
+    fill: none; stroke: currentColor; stroke-width: 1.6;
+    stroke-linecap: round; stroke-linejoin: round;
+  }
+  .ic use { pointer-events: none; }
+
+  .app {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--paper);
+    transition: background .18s var(--ease);
+  }
+
+  /* ---------- titlebar ---------- */
+  .titlebar {
+    height: 42px;
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 0 14px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .traffic { display: flex; gap: 7px; align-items: center; }
+  .traffic i {
+    width: 11px; height: 11px; border-radius: 50%; display: grid; place-items: center;
+    font-style: normal; font-size: 8px; line-height: 1; color: rgba(24,20,16,.0);
+    box-shadow: inset 0 0 0 .5px rgba(0,0,0,.16);
+    transition: color .12s;
+  }
+  .traffic:hover i { color: rgba(24,20,16,.55); }
+  .t-r { background: #ff5f57; } .t-y { background: #febc2e; } .t-g { background: #28c840; }
+  .brand { display: flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 500; color: var(--ink-2); }
+  .brand .mark { color: var(--accent); display: grid; place-items: center; }
+  .brand .proto {
+    font-size: 10.5px; font-weight: 500; letter-spacing: .03em; color: var(--ink-3);
+    border: 1px solid var(--rule); border-radius: 4px; padding: 1px 5px;
+  }
+  .title-actions { margin-left: auto; display: flex; align-items: center; gap: 9px; }
+  .seg {
+    display: flex; align-items: center; gap: 2px; padding: 2px;
+    border: 1px solid var(--rule); border-radius: 7px;
+  }
+  .seg button {
+    height: 22px; padding: 0 8px; border-radius: 5px; font-size: 11px; color: var(--ink-3);
+    transition: background .14s var(--ease), color .14s var(--ease);
+  }
+  .seg button:hover { color: var(--ink); }
+  .seg button.on { background: var(--ink); color: var(--paper); }
+  .icon-btn {
+    width: 28px; height: 28px; border-radius: 6px; display: grid; place-items: center; color: var(--ink-3);
+    transition: background .14s var(--ease), color .14s var(--ease);
+  }
+  .icon-btn:hover { background: var(--accent-soft); color: var(--ink); }
+  .palette {
+    height: 28px; display: flex; align-items: center; gap: 8px; min-width: 240px;
+    padding: 0 9px; border: 1px solid var(--rule); border-radius: 7px;
+    background: var(--paper); color: var(--ink-3); font-size: 12px;
+  }
+  .palette kbd, kbd {
+    font-family: var(--mono); font-size: 10px; color: var(--ink-3);
+    border: 1px solid var(--rule); border-radius: 4px; padding: 1px 4px; background: var(--paper);
+  }
+  .palette kbd { margin-left: auto; }
+
+  /* ---------- shell ---------- */
+  .body { flex: 1; min-height: 0; display: flex; background: var(--paper); }
+  .rail {
+    width: 50px; flex: none; display: flex; flex-direction: column; align-items: center;
+    gap: 6px; padding: 14px 0 12px; border-right: 1px solid var(--rule);
+  }
+  .rail .spacer { flex: 1; }
+  .rail-btn {
+    width: 32px; height: 32px; border-radius: 7px; display: grid; place-items: center;
+    color: var(--ink-3); transition: color .14s var(--ease), background .14s var(--ease);
+  }
+  .rail-btn:hover { color: var(--ink); background: var(--accent-soft); }
+  .rail-btn.on { color: var(--accent); background: var(--accent-soft); }
+  .avatar {
+    width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center;
+    background: var(--inset); color: var(--ink-2); font-size: 11px; font-weight: 600;
+    border: 1px solid var(--rule);
+  }
+
+  /* ---------- sidebar ---------- */
+  .sidebar {
+    width: 276px; flex: none; min-height: 0; display: flex; flex-direction: column;
+    border-right: 1px solid var(--rule);
+    transition: background .18s var(--ease), border .18s var(--ease), border-radius .18s var(--ease);
+  }
+  .side-head { display: flex; align-items: center; padding: 18px 16px 10px; }
+  .side-head h1 { margin: 0; font-size: 15px; font-weight: 600; letter-spacing: -.01em; }
+  .side-head .actions { margin-left: auto; display: flex; gap: 2px; }
+  .side-search {
+    margin: 2px 16px 12px; height: 32px; display: flex; align-items: center; gap: 8px;
+    padding: 0 9px; border-radius: 7px; background: var(--inset);
+    color: var(--ink-3); font-size: 12px;
+  }
+  .side-search span { color: var(--ink-3); }
+  .side-search kbd { margin-left: auto; background: transparent; }
+  .filters { display: flex; align-items: center; gap: 4px; padding: 0 16px 12px; flex-wrap: wrap; }
+  .chip {
+    height: 24px; padding: 0 9px; border-radius: 999px; font-size: 11.5px; color: var(--ink-2);
+    display: inline-flex; align-items: center; gap: 5px;
+    transition: background .14s var(--ease), color .14s var(--ease);
+  }
+  .chip:hover { background: var(--inset); }
+  .chip.on { color: var(--ink); background: var(--accent-soft); }
+  .chip .dot { width: 5px; height: 5px; }
+  .dot { width: 6px; height: 6px; border-radius: 50%; display: inline-block; flex: none; }
+  .dot.busy { background: var(--amber); }
+  .dot.good { background: var(--green); }
+  .dot.blue { background: var(--blue); }
+  .list { flex: 1; overflow: auto; padding: 0 8px 10px; }
+  .list::-webkit-scrollbar { width: 8px; }
+  .list::-webkit-scrollbar-thumb { background: var(--rule-strong); border-radius: 4px; border: 2px solid var(--paper); }
+  .group {
+    display: flex; align-items: center; gap: 8px; padding: 14px 8px 6px;
+    font-size: 10.5px; font-weight: 500; letter-spacing: .06em; color: var(--ink-3);
+  }
+  .group::after { content: ""; flex: 1; height: 1px; background: var(--rule); }
+  .group b { font-weight: 500; color: var(--ink-3); }
+  .session {
+    position: relative; display: flex; gap: 9px; align-items: flex-start;
+    padding: 9px 8px; border-radius: 6px; cursor: default;
+    transition: background .12s var(--ease);
+  }
+  .session:hover { background: var(--inset); }
+  .session.on { background: var(--accent-soft); }
+  .session.on::before {
+    content: ""; position: absolute; left: 0; top: 9px; bottom: 9px; width: 2px;
+    border-radius: 2px; background: var(--accent);
+  }
+  .proj {
+    width: 22px; height: 22px; flex: none; border-radius: 6px; display: grid; place-items: center;
+    font-size: 10.5px; font-weight: 600; color: var(--ink-2);
+    background: var(--inset); border: 1px solid var(--rule);
+  }
+  .s-main { min-width: 0; flex: 1; }
+  .s-title {
+    display: flex; align-items: center; gap: 5px; font-size: 12.5px; color: var(--ink);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .s-title .star { color: var(--accent); margin-left: auto; font-size: 11px; }
+  .s-meta { display: flex; align-items: center; gap: 6px; margin-top: 3px; font-size: 10.5px; color: var(--ink-3); }
+  .s-meta .mode { shape-rendering: crispEdges; }
+  .s-meta .sep { opacity: .55; }
+  .s-cost { margin-left: auto; font-family: var(--mono); font-size: 10px; color: var(--ink-3); }
+  .side-foot {
+    flex: none; display: flex; align-items: baseline; justify-content: space-between;
+    padding: 12px 16px 14px; border-top: 1px solid var(--rule); color: var(--ink-3); font-size: 11px;
+  }
+  .side-foot b { display: block; font-weight: 500; color: var(--ink-2); }
+  .side-foot .amount { font-family: var(--mono); font-size: 13px; color: var(--ink); }
+
+  /* ---------- main ---------- */
+  .main {
+    flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column;
+    transition: background .18s var(--ease), border .18s var(--ease), border-radius .18s var(--ease);
+  }
+  .tabs {
+    height: 40px; flex: none; display: flex; align-items: stretch; gap: 2px;
+    padding: 0 14px; border-bottom: 1px solid var(--rule); overflow: hidden;
+  }
+  .tab {
+    position: relative; display: flex; align-items: center; gap: 6px;
+    padding: 0 9px; font-size: 12px; color: var(--ink-3); white-space: nowrap;
+    transition: color .14s var(--ease);
+  }
+  .tab:hover { color: var(--ink-2); }
+  .tab .x { opacity: 0; font-size: 11px; color: var(--ink-3); }
+  .tab:hover .x, .tab.on .x { opacity: .7; }
+  .tab.on { color: var(--ink); }
+  .tab.on::after {
+    content: ""; position: absolute; left: 9px; right: 9px; bottom: -1px; height: 2px;
+    background: var(--accent); border-radius: 2px 2px 0 0;
+  }
+  .tab .mode-ico { color: var(--ink-3); }
+  .tab.on .mode-ico { color: var(--ink-2); }
+  .tab-add { width: 24px; display: grid; place-items: center; color: var(--ink-3); }
+
+  .session-bar {
+    height: 38px; flex: none; display: flex; align-items: center; gap: 8px;
+    padding: 0 24px; color: var(--ink-3); font-size: 11.5px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .session-bar .grow { flex: 1; }
+  .session-bar .run { display: inline-flex; align-items: center; gap: 6px; color: var(--ink-2); }
+  .session-bar .run .dot { width: 5px; height: 5px; background: var(--green); }
+  .session-bar .icon-btn { width: 24px; height: 24px; }
+
+  .transcript {
+    flex: 1; min-height: 0; overflow: auto; padding: 26px 32px 28px;
+  }
+  .transcript::-webkit-scrollbar { width: 10px; }
+  .transcript::-webkit-scrollbar-thumb {
+    background: var(--rule-strong); border-radius: 5px; border: 3px solid var(--paper);
+  }
+  .turn { max-width: 980px; }
+  .role {
+    display: flex; align-items: center; gap: 8px; margin-bottom: 5px;
+    font-size: 11px; color: var(--ink-3);
+  }
+  .role b { font-size: 12px; font-weight: 600; color: var(--ink-2); }
+  .role .time { font-family: var(--mono); font-size: 10px; opacity: .8; }
+  .role .actions { margin-left: 4px; opacity: 0; display: flex; gap: 2px; }
+  .turn:hover .role .actions { opacity: .55; }
+  .role .actions button { font-size: 11px; color: var(--ink-3); padding: 1px 3px; border-radius: 3px; }
+  .role .actions button:hover { color: var(--ink); background: var(--inset); }
+  .prose {
+    font-size: 15px; line-height: 1.78; color: var(--ink);
+    overflow-wrap: anywhere;
+  }
+  .prose p { margin: 0 0 13px; }
+  .prose p:last-child { margin-bottom: 0; }
+  .prose code {
+    font-family: var(--mono); font-size: .88em; padding: 1px 4px; border-radius: 4px;
+    background: var(--inset); color: var(--ink-2);
+  }
+  .turn + .turn { margin-top: 26px; }
+
+  .user-turn { padding-left: 14px; border-left: 2px solid var(--accent); }
+  .user-turn .prose { font-size: 14.5px; }
+  .user-turn .role { color: var(--ink-3); }
+
+  .thinking { margin: 12px 0 0; }
+  .thinking summary {
+    list-style: none; display: inline-flex; align-items: center; gap: 6px; cursor: pointer;
+    font-size: 11px; color: var(--ink-3); user-select: none;
+  }
+  .thinking summary::-webkit-details-marker { display: none; }
+  .thinking summary::before { content: "›"; font-size: 14px; line-height: 1; transition: transform .15s var(--ease); }
+  .thinking[open] summary::before { transform: rotate(90deg); }
+  .thinking .think-body {
+    margin: 8px 0 0; padding: 0 0 0 13px; border-left: 1px solid var(--rule);
+    color: var(--ink-3); font-size: 12.5px; line-height: 1.7; white-space: pre-wrap;
+  }
+
+  .tool {
+    margin: 14px 0 16px; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+  }
+  .tool summary {
+    list-style: none; height: 34px; display: flex; align-items: center; gap: 8px;
+    cursor: pointer; font-family: var(--mono); font-size: 11.5px; color: var(--ink-2);
+    user-select: none;
+  }
+  .tool summary::-webkit-details-marker { display: none; }
+  .tool summary .chev { color: var(--ink-3); transition: transform .15s var(--ease); }
+  .tool[open] summary .chev { transform: rotate(90deg); }
+  .tool summary .cmd { color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .tool summary .grow { flex: 1; }
+  .tool summary .state { color: var(--green); font-size: 10.5px; display: inline-flex; align-items: center; gap: 5px; }
+  .tool .tool-body {
+    margin: 0 0 12px; padding: 10px 12px; border-left: 2px solid var(--rule-strong);
+    background: var(--inset); color: var(--ink-2);
+    font-family: var(--mono); font-size: 11.5px; line-height: 1.65; white-space: pre-wrap;
+  }
+
+  .composer-wrap {
+    flex: none; padding: 0 32px 16px; background: var(--paper);
+  }
+  .composer {
+    border-top: 1px solid var(--rule); padding: 13px 0 0;
+    transition: background .18s var(--ease), border .18s var(--ease), border-radius .18s var(--ease), padding .18s var(--ease);
+  }
+  .composer textarea {
+    width: 100%; min-height: 24px; max-height: 120px; resize: none; border: 0; outline: 0;
+    background: transparent; color: var(--ink); font: 14.5px/1.65 var(--sans);
+  }
+  .composer textarea::placeholder { color: var(--ink-3); }
+  .composer-row { display: flex; align-items: center; gap: 7px; margin-top: 9px; color: var(--ink-3); font-size: 11px; }
+  .composer-row .opt { display: inline-flex; align-items: center; gap: 4px; height: 22px; padding: 0 5px; border-radius: 4px; color: var(--ink-3); }
+  .composer-row .opt:hover { color: var(--ink-2); background: var(--inset); }
+  .composer-row .opt::after { content: "⌄"; font-size: 9px; opacity: .7; }
+  .composer-row .grow { flex: 1; }
+  .composer-row .hint { font-family: var(--mono); font-size: 10px; color: var(--ink-3); opacity: .8; }
+  .composer-row .icon-btn { width: 28px; height: 28px; }
+  .send {
+    width: 30px; height: 30px; border-radius: 7px; display: grid; place-items: center;
+    background: var(--accent); color: #fff9f4;
+    transition: filter .14s var(--ease), transform .14s var(--ease);
+  }
+  .send:hover { filter: brightness(1.05); }
+  .send:active { transform: scale(.96); }
+
+  /* ---------- inspector ---------- */
+  .inspector {
+    width: 292px; flex: none; min-height: 0; overflow: auto;
+    border-left: 1px solid var(--rule); padding: 0 18px 18px;
+    transition: background .18s var(--ease), border .18s var(--ease), border-radius .18s var(--ease);
+  }
+  .inspector::-webkit-scrollbar { width: 8px; }
+  .inspector::-webkit-scrollbar-thumb { background: var(--rule-strong); border-radius: 4px; border: 2px solid var(--paper); }
+  .insp-head {
+    position: sticky; top: 0; z-index: 1; display: flex; align-items: center;
+    height: 50px; background: var(--paper);
+    border-bottom: 1px solid var(--rule); margin: 0 -18px; padding: 0 18px;
+    font-size: 12px; font-weight: 600; color: var(--ink-2);
+  }
+  .insp-head button { margin-left: auto; color: var(--ink-3); font-size: 15px; }
+  .insp-section { padding: 16px 0 4px; border-bottom: 1px solid var(--rule); }
+  .insp-section:last-child { border-bottom: 0; }
+  .insp-title {
+    display: flex; align-items: center; gap: 6px; margin-bottom: 10px;
+    font-size: 10.5px; font-weight: 500; letter-spacing: .06em; color: var(--ink-3);
+  }
+  .insp-title b { font-weight: 500; color: var(--ink-3); }
+  .kv { display: flex; align-items: baseline; gap: 12px; padding: 5px 0; font-size: 11.5px; }
+  .kv dt { width: 62px; flex: none; color: var(--ink-3); }
+  .kv dd { margin: 0; min-width: 0; color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .kv dd code { font-family: var(--mono); font-size: 10.5px; color: var(--ink-2); }
+  .status-line { display: inline-flex; align-items: center; gap: 6px; color: var(--green); }
+  .bars { display: grid; gap: 7px; margin-top: 6px; }
+  .bar-row { display: flex; align-items: center; gap: 8px; font-size: 10.5px; color: var(--ink-3); }
+  .bar-row .label { width: 42px; flex: none; }
+  .bar { flex: 1; height: 4px; border-radius: 2px; background: var(--rule); overflow: hidden; }
+  .bar i { display: block; height: 100%; border-radius: 2px; background: var(--accent); }
+  .bar-row .num { width: 38px; text-align: right; font-family: var(--mono); font-size: 10px; color: var(--ink-2); }
+  .chips { display: flex; flex-wrap: wrap; gap: 5px; }
+  .tag {
+    display: inline-flex; align-items: center; gap: 5px; height: 22px; padding: 0 7px;
+    border-radius: 5px; border: 1px solid var(--rule); font-size: 10.5px; color: var(--ink-2);
+  }
+  .tag i { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+
+  /* ---------- statusbar ---------- */
+  .statusbar {
+    height: 28px; flex: none; display: flex; align-items: center; gap: 8px;
+    padding: 0 14px; border-top: 1px solid var(--rule);
+    font-size: 10.5px; color: var(--ink-3); background: var(--paper);
+  }
+  .statusbar .grow { flex: 1; }
+  .statusbar .dot { width: 5px; height: 5px; background: var(--amber); }
+  .statusbar .mono { font-family: var(--mono); }
+
+  /* ---------- card mode for comparison ---------- */
+  body.cards { background: var(--canvas); }
+  body.cards .app { background: var(--canvas); }
+  body.cards .body { background: var(--canvas); padding: 10px 10px 10px 0; gap: 10px; }
+  body.cards .sidebar, body.cards .main, body.cards .inspector {
+    background: var(--paper-raised); border: 1px solid var(--rule); border-radius: 14px;
+    box-shadow: 0 1px 2px rgba(58, 42, 27, .05), 0 14px 34px rgba(58, 42, 27, .08);
+    overflow: hidden;
+  }
+  body.cards[data-theme="graphite"] .sidebar,
+  body.cards[data-theme="graphite"] .main,
+  body.cards[data-theme="graphite"] .inspector {
+    box-shadow: 0 1px 2px rgba(0, 0, 0, .22), 0 16px 38px rgba(0, 0, 0, .18);
+  }
+  body.cards .sidebar { border-right: 1px solid var(--rule); }
+  body.cards .main { border-left: 1px solid var(--rule); }
+  body.cards .inspector { border-left: 1px solid var(--rule); }
+  body.cards .insp-head { background: var(--paper-raised); }
+  body.cards .composer-wrap { padding: 0 20px 16px; }
+  body.cards .composer {
+    border: 1px solid var(--rule); border-radius: 11px; padding: 12px 13px 10px;
+    background: var(--paper-raised); box-shadow: 0 8px 26px rgba(58, 42, 27, .08);
+  }
+  body.cards .user-turn {
+    border-left: 1px solid var(--rule); border-radius: 10px;
+    background: var(--paper-raised); padding: 12px 14px;
+    box-shadow: 0 1px 2px rgba(58, 42, 27, .04);
+  }
+  body.cards .tool {
+    border: 1px solid var(--rule); border-radius: 9px; background: var(--paper-raised);
+    padding: 0 11px; margin: 16px 0;
+  }
+  body.cards .tool summary { border: 0; }
+  body.cards .tool .tool-body { border-radius: 0 0 7px 7px; }
+  body.cards .statusbar { border-top: 0; background: transparent; }
+  body.cards .titlebar { border-bottom: 0; background: transparent; }
+  body.cards .transcript::-webkit-scrollbar-thumb { border-color: var(--paper-raised); }
+
+  @media (max-width: 1180px) {
+    .inspector { display: none; }
+  }
+  @media (max-width: 900px) {
+    .sidebar { display: none; }
+    .rail { display: none; }
+    .transcript { padding: 22px 22px; }
+    .composer-wrap { padding: 0 22px 14px; }
+    .session-bar { padding: 0 22px; }
+    .palette { min-width: 0; }
+    .palette span { display: none; }
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-terminal" viewBox="0 0 24 24"><path d="m5 7 4 4-4 4"/><path d="M12 17h7"/></symbol>
+  <symbol id="i-sessions" viewBox="0 0 24 24"><path d="M4 5h16v12H8l-4 3V5Z"/><path d="M8 9h8M8 13h5"/></symbol>
+  <symbol id="i-insights" viewBox="0 0 24 24"><path d="M5 19V9M10 19V5M15 19v-7M20 19v-4"/></symbol>
+  <symbol id="i-tags" viewBox="0 0 24 24"><path d="M4 5h8l8 8-7 7-9-9V5Z"/><circle cx="8" cy="9" r="1"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1l2-1-2-3.4-2 1a7 7 0 0 0-1.7-1L15 4h-4l-.2 2.6a7 7 0 0 0-1.7 1l-2-1L5 10l2 1a7 7 0 0 0 0 2l-2 1 2 3.4 2-1a7 7 0 0 0 1.7 1L11 20h4l.2-2.6a7 7 0 0 0 1.7-1l2 1 2-3.4-2-1a7 7 0 0 0 .1-1Z"/></symbol>
+  <symbol id="i-panel" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M15 5v14"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+  <symbol id="i-paperclip" viewBox="0 0 24 24"><path d="m8 12 6.5-6.5a3 3 0 0 1 4.2 4.2L10 18.4a5 5 0 0 1-7-7L11 3.6"/></symbol>
+  <symbol id="i-note" viewBox="0 0 24 24"><path d="M5 4h14v16l-4-3H5V4Z"/><path d="M9 8h6M9 12h4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19 14.5A7.5 7.5 0 0 1 9.5 5 7.5 7.5 0 1 0 19 14.5Z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/></symbol>
+</svg>
+
+<div class="app">
+  <header class="titlebar">
+    <div class="traffic"><i class="t-r">×</i><i class="t-y">−</i><i class="t-g">+</i></div>
+    <div class="brand">
+      <span class="mark"><svg class="ic"><use href="#i-terminal"/></svg></span>
+      Folio <span class="proto">P2.10</span>
+    </div>
+    <div class="title-actions">
+      <div class="seg" role="group" aria-label="布局风格">
+        <button id="paperBtn" class="on">纸面</button>
+        <button id="cardsBtn">卡片</button>
+      </div>
+      <button class="icon-btn" id="themeBtn" title="切换明暗">
+        <svg class="ic"><use href="#i-moon"/></svg>
+      </button>
+      <div class="palette">
+        <svg class="ic"><use href="#i-search"/></svg>
+        <span>搜索会话或操作</span>
+        <kbd>⌘K</kbd>
+      </div>
+    </div>
+  </header>
+
+  <div class="body">
+    <nav class="rail" aria-label="主导航">
+      <button class="rail-btn"><svg class="ic"><use href="#i-terminal"/></svg></button>
+      <button class="rail-btn on"><svg class="ic"><use href="#i-sessions"/></svg></button>
+      <button class="rail-btn"><svg class="ic"><use href="#i-insights"/></svg></button>
+      <button class="rail-btn"><svg class="ic"><use href="#i-tags"/></svg></button>
+      <button class="rail-btn"><svg class="ic"><use href="#i-settings"/></svg></button>
+      <span class="spacer"></span>
+      <button class="rail-btn"><svg class="ic"><use href="#i-panel"/></svg></button>
+      <span class="avatar">Z</span>
+    </nav>
+
+    <aside class="sidebar">
+      <div class="side-head">
+        <h1>会话</h1>
+        <div class="actions">
+          <button class="icon-btn"><svg class="ic"><use href="#i-check"/></svg></button>
+          <button class="icon-btn"><svg class="ic"><use href="#i-plus"/></svg></button>
+        </div>
+      </div>
+      <div class="side-search">
+        <svg class="ic"><use href="#i-search"/></svg>
+        <span>搜索标题、项目、提问、标签</span>
+        <kbd>⌘K</kbd>
+      </div>
+      <div class="filters">
+        <button class="chip on">全部</button>
+        <button class="chip"><i class="dot busy"></i>活动</button>
+        <button class="chip"><i class="dot" style="background:var(--accent)"></i>收藏</button>
+        <button class="chip">归档</button>
+        <button class="chip" style="margin-left:auto">最近</button>
+        <button class="chip">筛选</button>
+      </div>
+
+      <div class="list">
+        <div class="group">活动 <b>8</b></div>
+
+        <div class="session">
+          <span class="proj">C</span>
+          <div class="s-main">
+            <div class="s-title">Claude-code-client-dev <span class="star">★</span></div>
+            <div class="s-meta"><i class="dot busy"></i>工作中 <span class="sep">·</span> 刚刚</div>
+          </div>
+        </div>
+
+        <div class="session">
+          <span class="proj">S</span>
+          <div class="s-main">
+            <div class="s-title">Spark-pudding-dev</div>
+            <div class="s-meta"><i class="dot good"></i>运行中 <span class="sep">·</span> 14 分钟前</div>
+          </div>
+        </div>
+
+        <div class="session">
+          <span class="proj">S</span>
+          <div class="s-main">
+            <div class="s-title">Spark-pudding-admin-dev <span class="star">★</span></div>
+            <div class="s-meta"><i class="dot good"></i>运行中 <span class="sep">·</span> 17 分钟前 <span class="s-cost">$2,230.13</span></div>
+          </div>
+        </div>
+
+        <div class="session on">
+          <span class="proj">B</span>
+          <div class="s-main">
+            <div class="s-title">帮我安装 codegraph 并启动 server ...</div>
+            <div class="s-meta"><i class="dot good"></i>运行中 <span class="sep">·</span> 34 分钟前 <span class="s-cost">$0.94</span></div>
+          </div>
+        </div>
+
+        <div class="session">
+          <span class="proj">T</span>
+          <div class="s-main">
+            <div class="s-title">帮我看下现在装的 skills 有哪些</div>
+            <div class="s-meta"><i class="dot good"></i>运行中 <span class="sep">·</span> 34 分钟前 <span class="s-cost">$0.05</span></div>
+          </div>
+        </div>
+
+        <div class="session">
+          <span class="proj">T</span>
+          <div class="s-main">
+            <div class="s-title">未命名会话 22c0f29e</div>
+            <div class="s-meta"><i class="dot good"></i>运行中 <span class="sep">·</span> 23 小时前 <span class="s-cost">$0.06</span></div>
+          </div>
+        </div>
+
+        <div class="session">
+          <span class="proj">B</span>
+          <div class="s-main">
+            <div class="s-title">看下当前装了什么 mcp</div>
+            <div class="s-meta"><i class="dot good"></i>运行中 <span class="sep">·</span> 23 小时前 <span class="s-cost">$0.81</span></div>
+          </div>
+        </div>
+
+        <div class="session">
+          <span class="proj">T</span>
+          <div class="s-main">
+            <div class="s-title">未命名会话 99a936f6</div>
+            <div class="s-meta"><i class="dot good"></i>运行中 <span class="sep">·</span> 昨天 <span class="s-cost">$0.05</span></div>
+          </div>
+        </div>
+
+        <div class="group">历史会话 <b>112</b></div>
+
+        <div class="session">
+          <span class="proj">T</span>
+          <div class="s-main">
+            <div class="s-title">从此处分叉</div>
+            <div class="s-meta">2 分钟前</div>
+          </div>
+        </div>
+
+        <div class="session">
+          <span class="proj">T</span>
+          <div class="s-main">
+            <div class="s-title">未命名会话 88be5682</div>
+            <div class="s-meta">1 小时前 <span class="s-cost">$0.07</span></div>
+          </div>
+        </div>
+
+        <div class="session">
+          <span class="proj">T</span>
+          <div class="s-main">
+            <div class="s-title">未命名会话 8c702b99</div>
+            <div class="s-meta">1 小时前 <span class="s-cost">$0.07</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="side-foot">
+        <div><b>已知会话总费用</b>133 个会话 · 10 个项目</div>
+        <span class="amount">$2,304.04</span>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="tabs">
+        <div class="tab"><svg class="ic mode-ico"><use href="#i-terminal"/></svg>Claude-code-client-dev<span class="x">×</span></div>
+        <div class="tab"><svg class="ic mode-ico"><use href="#i-terminal"/></svg>Spark-pudding-admin…<span class="x">×</span></div>
+        <div class="tab"><svg class="ic mode-ico"><use href="#i-terminal"/></svg>Spark-pudding-dev<span class="x">×</span></div>
+        <div class="tab on"><svg class="ic mode-ico"><use href="#i-terminal"/></svg>帮我安装 codegraph 并…<span class="x">×</span></div>
+        <div class="tab"><svg class="ic mode-ico"><use href="#i-terminal"/></svg>未命名会话 99a936f6<span class="x">×</span></div>
+        <div class="tab"><svg class="ic mode-ico"><use href="#i-terminal"/></svg>看下当前装了什么 mcp<span class="x">×</span></div>
+        <button class="tab-add"><svg class="ic"><use href="#i-plus"/></svg></button>
+      </div>
+
+      <div class="session-bar">
+        <span class="run"><i class="dot"></i>终端进程运行中</span>
+        <span class="grow"></span>
+        <button class="icon-btn" title="在当前会话中查找">
+          <svg class="ic"><use href="#i-search"/></svg>
+        </button>
+      </div>
+
+      <div class="transcript">
+        <div class="turn user-turn">
+          <div class="role">
+            <b>你</b><span class="time">19:31</span>
+            <span class="actions"><button>回退</button><button>编辑并重发</button><button>复制</button></span>
+          </div>
+          <div class="prose">
+            <p>帮我安装 codegraph 并启动 server，然后配置到 Claude Code 的 setting 中。顺便确认一下 MCP 是否能正常连上。</p>
+          </div>
+        </div>
+
+        <div class="turn">
+          <div class="role">
+            <b>Claude</b><span class="time">19:31</span>
+            <span class="actions"><button>重新生成</button><button>复制</button><button>分叉</button></span>
+          </div>
+          <div class="prose">
+            <p>我先确认一下当前环境和 codegraph 这个包是什么。</p>
+          </div>
+          <details class="thinking">
+            <summary>思考过程</summary>
+            <div class="think-body">先看 npm 包是否存在，再检查是否已经安装过 MCP server。用户说的是 codegraph，可能需要确认是哪个包名。</div>
+          </details>
+        </div>
+
+        <div class="turn">
+          <div class="role"><b>Claude</b><span class="time">19:32</span></div>
+          <div class="prose">
+            <p>确认一下它是不是一个空的 npm 包，以及实际的包名和启动方式。</p>
+          </div>
+          <details class="tool" open>
+            <summary>
+              <svg class="ic chev"><use href="#i-chev"/></svg>
+              <span>Bash</span>
+              <span class="cmd">npm view @colbymchenry/codegraph version</span>
+              <span class="grow"></span>
+              <span class="state"><i class="dot good"></i>done</span>
+            </summary>
+            <div class="tool-body">4.2.1</div>
+          </details>
+          <div class="prose">
+            <p>README 确认它是 CodeGraph，本地代码图谱 MCP。我再确认一下 CLI 用法和 MCP 启动参数，尤其是 <code>serve --mcp</code> 这条命令。</p>
+          </div>
+          <details class="tool">
+            <summary>
+              <svg class="ic chev"><use href="#i-chev"/></svg>
+              <span>Bash</span>
+              <span class="cmd">codegraph serve --mcp --help</span>
+              <span class="grow"></span>
+              <span class="state"><i class="dot good"></i>done</span>
+            </summary>
+            <div class="tool-body">Usage: codegraph serve --mcp [--root &lt;path&gt;]</div>
+          </details>
+        </div>
+
+        <div class="turn">
+          <div class="role"><b>Claude</b><span class="time">19:33</span></div>
+          <div class="prose">
+            <p>现在安装 CLI，并把它注册到 Claude Code 的 MCP 配置里。</p>
+            <p>我会先全局安装，然后写入 <code>~/.claude.json</code> 的 <code>mcpServers</code>，最后重启 MCP 连接确认状态。</p>
+          </div>
+        </div>
+
+        <div class="turn">
+          <div class="role"><b>Claude</b><span class="time">19:34</span></div>
+          <div class="prose">
+            <p>已安装并注册完成。最后检查一下 MCP 是否能正常握手：</p>
+          </div>
+          <details class="tool">
+            <summary>
+              <svg class="ic chev"><use href="#i-chev"/></svg>
+              <span>Bash</span>
+              <span class="cmd">claude mcp list</span>
+              <span class="grow"></span>
+              <span class="state"><i class="dot good"></i>done</span>
+            </summary>
+            <div class="tool-body">codegraph: connected (stdio)</div>
+          </details>
+        </div>
+      </div>
+
+      <div class="composer-wrap">
+        <div class="composer">
+          <textarea rows="1" placeholder="输入消息，Enter 发送，Shift+Enter 换行"></textarea>
+          <div class="composer-row">
+            <button class="opt">默认模型（继承 Claude 设置）</button>
+            <button class="opt">自动判断</button>
+            <span class="hint">Enter 发送</span>
+            <span class="grow"></span>
+            <button class="icon-btn" title="提示词模板"><svg class="ic"><use href="#i-note"/></svg></button>
+            <button class="icon-btn" title="附件"><svg class="ic"><use href="#i-paperclip"/></svg></button>
+            <button class="send" title="发送"><svg class="ic"><use href="#i-send"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <aside class="inspector">
+      <div class="insp-head">会话详情 <button>×</button></div>
+
+      <div class="insp-section">
+        <div class="insp-title">概览</div>
+        <dl style="margin:0">
+          <div class="kv"><dt>状态</dt><dd><span class="status-line"><i class="dot good"></i>运行中</span></dd></div>
+          <div class="kv"><dt>会话 ID</dt><dd><code>83bb83f6-…</code></dd></div>
+          <div class="kv"><dt>项目</dt><dd>codegraph</dd></div>
+          <div class="kv"><dt>分支</dt><dd>main</dd></div>
+          <div class="kv"><dt>模型</dt><dd>deepseek-flash</dd></div>
+          <div class="kv"><dt>创建</dt><dd>2026-11-12 19:31</dd></div>
+          <div class="kv"><dt>消息</dt><dd>42 条 · 18 次工具调用</dd></div>
+        </dl>
+      </div>
+
+      <div class="insp-section">
+        <div class="insp-title">工具 <b>1</b></div>
+        <div class="bar-row"><span class="label">Bash</span><span class="bar"><i style="width:72%"></i></span><span class="num">18</span></div>
+      </div>
+
+      <div class="insp-section">
+        <div class="insp-title">用量</div>
+        <div class="bars">
+          <div class="bar-row"><span class="label">输入</span><span class="bar"><i style="width:34%"></i></span><span class="num">12.4K</span></div>
+          <div class="bar-row"><span class="label">输出</span><span class="bar"><i style="width:18%"></i></span><span class="num">3.8K</span></div>
+          <div class="bar-row"><span class="label">缓存读</span><span class="bar"><i style="width:82%"></i></span><span class="num">98.2K</span></div>
+          <div class="bar-row"><span class="label">缓存写</span><span class="bar"><i style="width:12%"></i></span><span class="num">1.2K</span></div>
+        </div>
+      </div>
+
+      <div class="insp-section">
+        <div class="insp-title">标签</div>
+        <div class="chips">
+          <span class="tag"><i></i>codegraph</span>
+          <span class="tag"><i style="background:var(--blue)"></i>mcp</span>
+          <button class="tag" style="border-style:dashed">+ 标签</button>
+        </div>
+      </div>
+
+      <div class="insp-section">
+        <div class="insp-title">项目</div>
+        <div class="kv"><dt>路径</dt><dd><code>/private/tmp</code></dd></div>
+        <div class="kv"><dt>会话</dt><dd>10 个会话</dd></div>
+      </div>
+    </aside>
+  </div>
+
+  <footer class="statusbar">
+    <i class="dot"></i>
+    <span>2 个会话在运行</span>
+    <span class="mono">/private/tmp</span>
+    <span class="grow"></span>
+    <span class="mono">SQLite FTS5</span>
+    <span>索引 1 GB · 133 个会话</span>
+  </footer>
+</div>
+
+<script>
+  const root = document.documentElement;
+  const body = document.body;
+  const paperBtn = document.getElementById("paperBtn");
+  const cardsBtn = document.getElementById("cardsBtn");
+  const themeBtn = document.getElementById("themeBtn");
+
+  function setMode(cards) {
+    body.classList.toggle("cards", cards);
+    paperBtn.classList.toggle("on", !cards);
+    cardsBtn.classList.toggle("on", cards);
+  }
+
+  paperBtn.addEventListener("click", () => setMode(false));
+  cardsBtn.addEventListener("click", () => setMode(true));
+
+  themeBtn.addEventListener("click", () => {
+    const next = root.dataset.theme === "graphite" ? "paper" : "graphite";
+    root.dataset.theme = next;
+    body.dataset.theme = next;
+    themeBtn.innerHTML =
+      next === "graphite"
+        ? '<svg class="ic"><use href="#i-sun"/></svg>'
+        : '<svg class="ic"><use href="#i-moon"/></svg>';
+  });
+
+  const params = new URLSearchParams(location.search);
+  if (params.get("mode") === "cards") setMode(true);
+  if (params.get("theme") === "graphite") {
+    root.dataset.theme = "graphite";
+    body.dataset.theme = "graphite";
+    themeBtn.innerHTML = '<svg class="ic"><use href="#i-sun"/></svg>';
+  }
+
+  // Tabs / sessions are static demo state, but make the active state feel real.
+  document.querySelectorAll(".tab").forEach((tab) => {
+    tab.addEventListener("click", () => {
+      document.querySelectorAll(".tab").forEach((item) => item.classList.remove("on"));
+      tab.classList.add("on");
+    });
+  });
+  document.querySelectorAll(".session").forEach((session) => {
+    session.addEventListener("click", () => {
+      document.querySelectorAll(".session").forEach((item) => item.classList.remove("on"));
+      session.classList.add("on");
+    });
+  });
+</script>
+</body>
+</html>

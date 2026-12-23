@@ -1,0 +1,55 @@
+[package]
+name = "claude-sessions-desktop"
+version = "0.1.0"
+license = "Apache-2.0"
+description = "Folio desktop client"
+edition = "2021"
+rust-version = "1.90"
+
+[lib]
+name = "claude_sessions_desktop_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[features]
+# Required for production builds. Without it Tauri treats the binary as a dev
+# build, expects the Vite dev server, and shows a blank window.
+custom-protocol = ["tauri/custom-protocol"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+# Keep dev builds responsive: unoptimized serde/SQLite/file parsing makes
+# transcript-heavy interactions feel frozen even when work is off-thread.
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 2
+
+# Release size profile: single codegen unit + fat LTO + abort + strip. The
+# app is local, so a slower release build is an acceptable trade for a smaller
+# binary; dev builds keep their own profile above.
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+panic = "abort"
+strip = true
+
+[profile.release.package."*"]
+opt-level = "s"
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+tauri-plugin-notification = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rusqlite = { version = "0.32", features = ["bundled"] }
+notify = "8"
+base64 = "0.22"
+libc = "0.2"
+uuid = { version = "1", features = ["v4"] }
+portable-pty = "0.9"
+walkdir = "2"
+tauri-plugin-single-instance = "2"

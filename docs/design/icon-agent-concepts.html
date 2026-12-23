@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Folio · Agent Session 图标方向</title>
+<style>
+  :root{
+    --ink:#25312c;--ink2:#5d6c64;--ink3:#849188;--paper:#f4efe7;--card:#fbf8f2;--line:#d8d0c3;
+    --terra:#b85c3b;--terra-deep:#a94e2f;--cream:#fff8f4;--cream2:#ecd9cb;--green:#397060;
+    --shadow:0 24px 60px rgba(47,39,33,.14);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC",sans-serif;color:var(--ink);
+    background:radial-gradient(1000px 700px at 85% -8%,rgba(184,92,59,.10),transparent 62%),var(--paper);
+    transition:background .3s,color .3s}
+  body.dark{--ink:#eef2ef;--ink2:#b7c2ba;--ink3:#8c9a91;--paper:#111614;--card:#1b221e;--line:#303a33;--shadow:0 28px 70px rgba(0,0,0,.4);
+    background:radial-gradient(1000px 700px at 85% -8%,rgba(184,92,59,.15),transparent 62%),var(--paper)}
+  .page{max-width:1220px;margin:0 auto;padding:52px 42px 76px}
+  .top{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;border-bottom:1px solid var(--line);padding-bottom:28px;margin-bottom:30px}
+  .eyebrow{display:flex;align-items:center;gap:9px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--terra);font-weight:650;margin-bottom:16px}
+  .eyebrow:before{content:"";width:22px;height:1px;background:currentColor;opacity:.55}
+  h1{font-family:"Iowan Old Style","Baskerville","Songti SC",serif;font-weight:500;font-size:clamp(36px,5vw,58px);line-height:1.04;letter-spacing:-.035em;margin:0}
+  h1 em{color:var(--terra);font-style:italic}
+  .sub{max-width:690px;margin:16px 0 0;color:var(--ink2);font-size:14px;line-height:1.7}
+  .seg{display:flex;border:1px solid var(--line);background:rgba(255,255,255,.24);border-radius:999px;padding:3px;flex:none}
+  body.dark .seg{background:rgba(255,255,255,.04)}
+  .seg button{border:0;background:none;font:inherit;font-size:12px;color:var(--ink2);padding:7px 13px;border-radius:999px;cursor:pointer}
+  .seg button.active{background:var(--card);color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+  .card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;min-width:0;box-shadow:0 1px 0 rgba(255,255,255,.4) inset;transition:transform .3s,box-shadow .3s,border-color .3s}
+  .card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:rgba(184,92,59,.35)}
+  .card.rec{border-color:rgba(184,92,59,.55)}
+  .card.rec:after{content:"首选";position:absolute;top:18px;right:18px;font-size:10px;letter-spacing:.12em;color:#fff;background:var(--terra);padding:5px 9px;border-radius:999px}
+  .stage{height:310px;border-radius:16px;display:flex;align-items:center;justify-content:center;position:relative;
+    background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,0) 58%),repeating-linear-gradient(0deg,transparent 0 23px,rgba(184,92,59,.045) 23px 24px),var(--paper)}
+  body.dark .stage{background:repeating-linear-gradient(0deg,transparent 0 23px,rgba(255,255,255,.025) 23px 24px),#101612}
+  .stage svg.big{width:min(260px,72%);height:auto;filter:drop-shadow(0 24px 30px rgba(45,35,28,.22))}
+  .head{display:flex;align-items:baseline;gap:10px;margin-top:18px}
+  .letter{font-family:"Iowan Old Style","Baskerville",serif;color:var(--terra);font-size:17px;font-weight:600}
+  h2{margin:0;font-size:17px;font-weight:650;letter-spacing:-.01em}
+  .card p{font-size:12.5px;line-height:1.65;color:var(--ink2);margin:8px 0 0}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+  .chip{font-size:10px;color:var(--ink3);border:1px solid var(--line);border-radius:999px;padding:4px 8px}
+  .chip.good{color:var(--terra);border-color:rgba(184,92,59,.25)}
+  .sizes{display:flex;align-items:flex-end;gap:15px;flex-wrap:wrap;margin-top:14px;padding-top:14px;border-top:1px dashed var(--line)}
+  .size{display:flex;flex-direction:column;align-items:center;gap:5px;color:var(--ink3);font-size:9px}
+  .size svg{display:block;filter:drop-shadow(0 4px 6px rgba(45,35,28,.13))}
+  .dockhead{display:flex;justify-content:space-between;align-items:baseline;margin:34px 0 12px}
+  .dockhead h2{font-family:"Iowan Old Style","Baskerville",serif;font-size:24px;font-weight:500}
+  .dockhead span{font-size:11px;color:var(--ink3)}
+  .dock{display:flex;align-items:center;gap:26px;padding:20px 28px;border-radius:22px;
+    background:linear-gradient(180deg,rgba(255,255,255,.32),rgba(255,255,255,.10));border:1px solid rgba(255,255,255,.28);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 20px 45px rgba(47,39,33,.14);backdrop-filter:blur(18px)}
+  body.dark .dock{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border-color:rgba(255,255,255,.08)}
+  .di{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:9px;color:var(--ink2)}
+  .di svg{width:64px;height:64px;filter:drop-shadow(0 8px 12px rgba(0,0,0,.18))}
+  .note{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}
+  .note div{border-top:1px solid var(--line);padding-top:13px}
+  .note b{display:block;font-size:12px;margin-bottom:5px}
+  .note span{font-size:11.5px;line-height:1.6;color:var(--ink2)}
+  footer{display:flex;justify-content:space-between;border-top:1px solid var(--line);margin-top:42px;padding-top:16px;font-size:11px;color:var(--ink3)}
+  @media(max-width:860px){.page{padding:30px 18px 54px}.top{align-items:flex-start;flex-direction:column}.grid,.note{grid-template-columns:1fr}.stage{height:280px}.dock{overflow-x:auto}}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="top">
+    <div>
+      <div class="eyebrow">Folio · Agent Session 管理</div>
+      <h1>把多个 agent 会话，<em>收进一张工作台</em></h1>
+      <p class="sub">这次不押字母 F。核心语义是「多个 Claude Code agent 会话同时在跑，Folio 负责索引、切换、查看状态」。沿用当前陶土橙 + 米白，绿色只作为运行状态点。</p>
+    </div>
+    <div class="seg"><button class="active" data-bg="paper">纸白</button><button data-bg="dark">深色</button></div>
+  </div>
+
+  <div class="grid">
+    <article class="card rec">
+      <div class="stage"><svg class="big" viewBox="0 0 1024 1024"><use href="#agent-a"/></svg></div>
+      <div class="head"><span class="letter">A</span><h2>会话叠页 · Session Deck</h2></div>
+      <p>多张会话卡叠在一起，最上面一张翻开、带运行状态点。既保留 Folio 的纸张语义，也直接表达“多个 agent 会话在工作台里排队/并行”。</p>
+      <div class="chips"><span class="chip good">会话管理语义最强</span><span class="chip good">纸张隐喻</span><span class="chip">小尺寸保留两层</span></div>
+      <div class="sizes" data-sizes="agent-a"></div>
+    </article>
+
+    <article class="card">
+      <div class="stage"><svg class="big" viewBox="0 0 1024 1024"><use href="#agent-b"/></svg></div>
+      <div class="head"><span class="letter">B</span><h2>Agent 中枢 · Hub</h2><a href="icon-bhub-final.html" style="margin-left:auto;font-size:11px;color:var(--terra);text-decoration:none">落地版 →</a></div>
+      <p>中心是 agent，周围是它管理的会话节点，其中一个正在运行。强调“编排/调度”，但需要避免看起来像网络或分享图标。</p>
+      <div class="chips"><span class="chip good">agent 主体明确</span><span class="chip">编排感</span><span class="chip">小尺寸风险高</span></div>
+      <div class="sizes" data-sizes="agent-b"></div>
+    </article>
+
+    <article class="card">
+      <div class="stage"><svg class="big" viewBox="0 0 1024 1024"><use href="#agent-c"/></svg></div>
+      <div class="head"><span class="letter">C</span><h2>会话索引册 · Tabs</h2></div>
+      <p>一本 Folio 侧边带多个会话标签，当前标签被抽出并显示运行状态。突出“切换、整理、归档”，更像一个会话管理工作台。</p>
+      <div class="chips"><span class="chip good">切换/管理语义</span><span class="chip good">不像 Facebook</span><span class="chip">需控制标签数量</span></div>
+      <div class="sizes" data-sizes="agent-c"></div>
+    </article>
+
+    <article class="card">
+      <div class="stage"><svg class="big" viewBox="0 0 1024 1024"><use href="#agent-d"/></svg></div>
+      <div class="head"><span class="letter">D</span><h2>会话列表 · Session List</h2></div>
+      <p>三条会话行，中间一条被选中并带运行点。最直白的“会话管理”，16px 最稳，但抽象程度低，容易像通用列表图标。</p>
+      <div class="chips"><span class="chip good">16px 最清楚</span><span class="chip good">管理语义直接</span><span class="chip">辨识度偏普通</span></div>
+      <div class="sizes" data-sizes="agent-d"></div>
+    </article>
+  </div>
+
+  <div class="dockhead"><h2>Dock 尺度</h2><span>64px · 32px · 16px</span></div>
+  <div class="dock">
+    <div class="di"><svg viewBox="0 0 1024 1024"><use href="#agent-a"/></svg><span>A 叠页</span></div>
+    <div class="di"><svg viewBox="0 0 1024 1024"><use href="#agent-b"/></svg><span>B 中枢</span></div>
+    <div class="di"><svg viewBox="0 0 1024 1024"><use href="#agent-c"/></svg><span>C 索引册</span></div>
+    <div class="di"><svg viewBox="0 0 1024 1024"><use href="#agent-d"/></svg><span>D 列表</span></div>
+    <div style="display:flex;gap:16px;align-items:flex-end;margin-left:auto;opacity:.9">
+      <svg width="32" height="32" viewBox="0 0 1024 1024"><use href="#agent-a"/></svg>
+      <svg width="16" height="16" viewBox="0 0 1024 1024"><use href="#agent-a"/></svg>
+    </div>
+  </div>
+
+  <div class="note">
+    <div><b>推荐 A</b><span>叠页最接近“多个会话 + 工作台”，又保留 Folio 的纸面身份；小尺寸可退化为两层卡片。</span></div>
+    <div><b>绿色只做状态</b><span>青瓷绿 #397060 只用于“正在运行/当前会话”，不进入主色；主色仍是当前陶土橙/米白。</span></div>
+    <div><b>下一步</b><span>选定方向后，我会按 16/32/64/128/512/1024 做光学微调，并重新生成 icns 和 DMG。</span></div>
+  </div>
+  <footer><span>Folio · agent session icon concepts · v1</span><span>paper / terracotta / celadon status</span></footer>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="agent-a" viewBox="0 0 1024 1024">
+    <rect x="72" y="72" width="880" height="880" rx="216" fill="#B85C3B"/>
+    <rect x="84" y="84" width="856" height="856" rx="204" fill="none" stroke="#CE7555" stroke-opacity=".28" stroke-width="6"/>
+    <rect x="254" y="252" width="430" height="520" rx="38" fill="#D9C1B0" transform="rotate(-8 469 512)"/>
+    <rect x="300" y="225" width="430" height="540" rx="38" fill="#F1E1D5" transform="rotate(4 515 495)"/>
+    <path d="M330 250c0-22 18-40 40-40h330l80 80v496c0 22-18 40-40 40H370c-22 0-40-18-40-40V250z" fill="#FFF8F4"/>
+    <path d="M700 210l80 80h-80v-80z" fill="#E9D8CB"/>
+    <rect x="398" y="372" width="196" height="22" rx="11" fill="#D3B7A5"/>
+    <rect x="398" y="442" width="300" height="22" rx="11" fill="#B85C3B"/>
+    <rect x="398" y="512" width="152" height="22" rx="11" fill="#E1CABB"/>
+    <rect x="398" y="582" width="244" height="22" rx="11" fill="#E1CABB"/>
+    <circle cx="676" cy="696" r="38" fill="#397060"/>
+    <circle cx="676" cy="696" r="15" fill="#FFF8F4"/>
+  </symbol>
+  <symbol id="agent-b" viewBox="0 0 1024 1024">
+    <rect x="72" y="72" width="880" height="880" rx="216" fill="#B85C3B"/>
+    <rect x="84" y="84" width="856" height="856" rx="204" fill="none" stroke="#CE7555" stroke-opacity=".28" stroke-width="6"/>
+    <path d="M512 512L322 300M512 512L726 306M512 512L692 720M512 512L318 712" stroke="#F4E4D9" stroke-opacity=".42" stroke-width="14" stroke-linecap="round"/>
+    <rect x="356" y="352" width="312" height="320" rx="56" fill="#FFF8F4"/>
+    <circle cx="512" cy="512" r="64" fill="#B85C3B"/>
+    <circle cx="512" cy="512" r="24" fill="#FFF8F4"/>
+    <rect x="220" y="236" width="184" height="126" rx="30" fill="#F1E1D5" transform="rotate(-10 312 299)"/>
+    <rect x="624" y="238" width="184" height="126" rx="30" fill="#F1E1D5" transform="rotate(9 716 301)"/>
+    <rect x="632" y="650" width="184" height="126" rx="30" fill="#F1E1D5" transform="rotate(-7 724 713)"/>
+    <rect x="206" y="646" width="184" height="126" rx="30" fill="#F1E1D5" transform="rotate(8 298 709)"/>
+    <circle cx="728" cy="713" r="30" fill="#397060"/>
+  </symbol>
+  <symbol id="agent-c" viewBox="0 0 1024 1024">
+    <rect x="72" y="72" width="880" height="880" rx="216" fill="#B85C3B"/>
+    <rect x="84" y="84" width="856" height="856" rx="204" fill="none" stroke="#CE7555" stroke-opacity=".28" stroke-width="6"/>
+    <rect x="236" y="200" width="470" height="624" rx="50" fill="#FFF8F4"/>
+    <rect x="236" y="200" width="86" height="624" rx="43" fill="#F1E1D5"/>
+    <rect x="704" y="276" width="116" height="126" rx="26" fill="#E9D8CB"/>
+    <rect x="704" y="430" width="116" height="126" rx="26" fill="#FFF8F4"/>
+    <rect x="704" y="584" width="116" height="126" rx="26" fill="#E9D8CB"/>
+    <rect x="374" y="350" width="218" height="24" rx="12" fill="#C8A995"/>
+    <rect x="374" y="424" width="272" height="24" rx="12" fill="#B85C3B"/>
+    <rect x="374" y="498" width="164" height="24" rx="12" fill="#D9C1B0"/>
+    <rect x="374" y="572" width="232" height="24" rx="12" fill="#D9C1B0"/>
+    <circle cx="762" cy="493" r="34" fill="#397060"/>
+    <circle cx="762" cy="493" r="13" fill="#FFF8F4"/>
+  </symbol>
+  <symbol id="agent-d" viewBox="0 0 1024 1024">
+    <rect x="72" y="72" width="880" height="880" rx="216" fill="#B85C3B"/>
+    <rect x="84" y="84" width="856" height="856" rx="204" fill="none" stroke="#CE7555" stroke-opacity=".28" stroke-width="6"/>
+    <rect x="264" y="268" width="456" height="116" rx="32" fill="#E9D8CB"/>
+    <rect x="250" y="430" width="500" height="128" rx="34" fill="#FFF8F4"/>
+    <rect x="264" y="604" width="456" height="116" rx="32" fill="#E9D8CB"/>
+    <circle cx="326" cy="326" r="20" fill="#B85C3B" opacity=".45"/>
+    <circle cx="326" cy="494" r="24" fill="#397060"/>
+    <circle cx="326" cy="662" r="20" fill="#B85C3B" opacity=".45"/>
+    <rect x="378" y="304" width="210" height="18" rx="9" fill="#B85C3B" opacity=".45"/>
+    <rect x="378" y="338" width="140" height="14" rx="7" fill="#B85C3B" opacity=".24"/>
+    <rect x="378" y="468" width="240" height="20" rx="10" fill="#B85C3B"/>
+    <rect x="378" y="506" width="164" height="16" rx="8" fill="#B85C3B" opacity=".28"/>
+    <rect x="378" y="642" width="190" height="18" rx="9" fill="#B85C3B" opacity=".45"/>
+    <rect x="378" y="676" width="126" height="14" rx="7" fill="#B85C3B" opacity=".24"/>
+    <path d="M662 494l30 0m-10-12l12 12-12 12" fill="none" stroke="#B85C3B" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+</defs></svg>
+<script>
+  const sizes=[16,32,64,128];
+  document.querySelectorAll('[data-sizes]').forEach(el=>{
+    const id=el.dataset.sizes;
+    el.innerHTML=sizes.map(s=>`<div class="size"><svg width="${s}" height="${s}" viewBox="0 0 1024 1024"><use href="#${id}"/></svg><span>${s}</span></div>`).join('');
+  });
+  document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{
+    document.querySelectorAll('.seg button').forEach(x=>x.classList.toggle('active',x===b));
+    document.body.classList.toggle('dark',b.dataset.bg==='dark');
+  }));
+</script>
+</body>
+</html>
