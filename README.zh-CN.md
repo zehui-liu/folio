@@ -1,8 +1,16 @@
-# Folio
+<p align="center">
+  <img src="src-tauri/icons/icon.png" width="96" height="96" alt="Folio 图标" />
+</p>
 
-> 本地优先的 macOS Claude Code 会话工作台
+<h1 align="center">Folio</h1>
 
-[English](README.md) | 中文
+<p align="center">
+  <strong>本地优先的 macOS Claude Code 会话工作台</strong>
+</p>
+
+<p align="center">
+  <a href="README.md">English</a> | 中文
+</p>
 
 Folio 是一个运行在本机的桌面客户端，用来浏览、检索和管理 `~/.claude/projects` 中的 Claude Code 会话，并在同一个应用里使用**结构化对话**或**原生终端**。
 

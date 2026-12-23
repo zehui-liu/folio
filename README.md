@@ -1,8 +1,16 @@
-# Folio
+<p align="center">
+  <img src="src-tauri/icons/icon.png" width="96" height="96" alt="Folio icon" />
+</p>
 
-> A local-first Claude Code session workbench for macOS
+<h1 align="center">Folio</h1>
 
-[中文](README.zh-CN.md) | English
+<p align="center">
+  <strong>A local-first Claude Code session workbench for macOS</strong>
+</p>
+
+<p align="center">
+  <a href="README.zh-CN.md">中文</a> | English
+</p>
 
 Folio is a desktop client that runs entirely on your Mac. It browses, searches, and manages the Claude Code sessions stored in `~/.claude/projects`, and lets each session use either a structured chat surface or a native terminal.
 
@@ -21,6 +29,8 @@ Folio is not an official Anthropic product. It does not provide a Claude account
 | ![Insights](docs/screenshots/insights.png) | ![Settings](docs/screenshots/settings.png) |
 
 *Screenshots use demo data generated in mock mode.*
+
+## 1. Project Introduction
 
 Folio is built for developers who use Claude Code locally every day. Session files remain owned by Claude Code; Folio only indexes, displays, and interacts with them. Folio itself has no cloud service.
 
